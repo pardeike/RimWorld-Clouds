@@ -49,11 +49,6 @@ artifacts/
 *_i.h
 *.ilk
 *.meta
-!Originals/Clouds/Assets/CloudSystem.prefab.meta
-!Originals/Clouds/Assets/CloudSheet.mat.meta
-!Originals/Clouds/Assets/cloud-sheet.png.meta
-!Originals/Clouds/Assets/cloud-cluster.png.meta
-!Originals/Clouds/Assets/CloudParticle.shader.meta
 *.obj
 *.pch
 *.pdb
@@ -245,8 +240,26 @@ ModelManifest.xml
 
 # FAKE - F# Make
 .fake/
+
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+
+# Local build and tool output
+.build/
+.runs/
+dist/
+
+# Only this repository
+!Originals/Clouds/Assets/CloudSystem.prefab.meta
+!Originals/Clouds/Assets/CloudSheet.mat.meta
+!Originals/Clouds/Assets/cloud-sheet.png.meta
+!Originals/Clouds/Assets/cloud-cluster.png.meta
+!Originals/Clouds/Assets/CloudParticle.shader.meta
 Originals/Clouds/Library/PackageCache
 Originals/Clouds/Library/ShaderCache
 Originals/Clouds/Library/StateCache
 Originals/Clouds/Temp
-.DS_Store
