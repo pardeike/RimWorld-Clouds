@@ -6,14 +6,14 @@ Install .NET SDK `10.0.400` and Python 3. The companion restores the published
 Run local checks and create the complete mod and ZIP:
 
 ```sh
-env -u RIMWORLD_MOD_DIR ./scripts/build-quiet.sh -c Release
+env -u RIMWORLD_MOD_DIR ./scripts/build-quiet.sh
 ```
 
 The command runs six delivery checks in disposable directories, builds gameplay
 and its companion, synchronizes metadata, stages the public mod, and verifies
 its ZIP. Success prints exactly `ok`. A failed step stops the sequence and
-reports diagnostics with its full log path. Logs are under `artifacts/logs/`.
-Cancellation stops the active subprocess group.
+reports diagnostics with its full log path. The log is `.builds/build.log`.
+Cancellation stops the active step.
 
 Outputs:
 
@@ -57,13 +57,14 @@ editor and is not rebuilt by the normal mod command.
 Set the explicit Mods directory:
 
 ```sh
-RIMWORLD_MOD_DIR="/path/to/game/Mods" ./scripts/build-quiet.sh -c Release
+RIMWORLD_MOD_DIR="/path/to/game/Mods" ./scripts/build-quiet.sh
 ```
 
 The command refuses installation while RimWorld runs. It never starts or stops
-the game. Paired installation requires sibling `Mods/../BridgeTools/`.
+the game. `scripts/rimworld_deploy_guard.py` is the deploy guard that the mods
+share. Its source is the steam-mods template.
 
-The existing physical-path deployment lock encloses the stopped-game check,
+The deployment lock uses the physical Mods path. It encloses the stopped-game check,
 companion build, input verification, copy, and output verification. Installation
 compares all frozen installed files before mutation. If they differ, it fails.
 If they match, it leaves them in place without copying, deleting, or changing

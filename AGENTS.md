@@ -1,8 +1,10 @@
 # Project workflow
 
 - This Mac's checkout is authoritative. Preserve unrelated edits.
-- Run `env -u RIMWORLD_MOD_DIR ./scripts/build-quiet.sh -c Release` for local checks, the companion, staging, and ZIP.
-- For authorized paired installation, set `RIMWORLD_MOD_DIR` to the selected Mods directory and run the same command.
+- Run `env -u RIMWORLD_MOD_DIR ./scripts/build-quiet.sh` for the local Release build and all checks. It never deploys.
+- Set `RIMWORLD_MOD_DIR` to the RimWorld 1.7 `Mods` directory to also deploy and create the ZIP. A running game stops the deployment.
+- The command prints `ok`, or the failed step and the log path.
+- Keep `scripts/rimworld_deploy_guard.py` as rendered from the steam-mods template. `scripts/stage-mod.py` owns the package and installation rules.
 - Read `scripts/README.md` for the published SDK 2.0.0 dependency and frozen-baseline prerequisites.
 - Build current code for .NET 10 and AnyCPU into `1.7/`.
 - Bump `ModVersion` in `Directory.Build.props` for each port. The normal build must synchronize both About and Manifest versions.
